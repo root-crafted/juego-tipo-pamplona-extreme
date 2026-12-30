@@ -1,0 +1,5 @@
+// recorte ampliado con churros y tazas, de día y de noche, y su versión en gris
+const JUEGO='file://'+require('path').resolve(__dirname,'../fase2/carrerilla.html');require('fs').mkdirSync(__dirname+'/salida',{recursive:true});process.chdir(__dirname+'/salida');
+const {chromium}=require('playwright');(async()=>{const b=await chromium.launch();await Promise.all([0,2].map(async n=>{const p=await b.newPage({viewport:{width:1067,height:600},deviceScaleFactor:2});p.on('pageerror',e=>console.log('ERR',e.message.slice(0,200)));
+await p.goto(JUEGO);await p.waitForFunction(()=>window.juego&&juego.motor.scr==='home',null,{timeout:90000});await p.evaluate(n=>{juego.auto(true);juego.begin(n)},n);await p.waitForFunction(()=>juego.motor.scr==='',null,{timeout:60000});
+const k=await p.evaluate(()=>{juego.quieto(true);for(let i=0;i<2400;i++){juego.avanza(1/60,true);const r=juego.run;if(r.ob.some(o=>o.k==='q'&&!o.dead&&o.x-r.x<260&&o.x-r.x>120))break}juego.avanza(1/60);return juego.run.x|0});await p.screenshot({path:`x_${n}.png`});console.log(n,k)}));await b.close()})()

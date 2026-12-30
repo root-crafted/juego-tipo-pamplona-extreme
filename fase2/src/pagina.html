@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Carrerilla</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="claude:search" content="Carrerilla, juego de carreras y saltos: Chispa corre con una bandeja de churros y Bombón, un toro goloso, la persigue por Madrid">
+<meta name="description" content="Corre, que se enfrían. Un juego de carreras con churros y un toro muy goloso.">
+<meta name="theme-color" content="#3a9fb0">
+<style>
+/*FUENTES*/
+:root{--carta:#f8f0de;--carta2:#e9dcc0;--tinta:#2a1b14;--car:#b51f2b;--teal:#1c5a52;--oro:#a8620f;--arriba:env(safe-area-inset-top,0px);--abajo:env(safe-area-inset-bottom,0px);--izq:env(safe-area-inset-left,0px);--der:env(safe-area-inset-right,0px)}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;overflow:hidden;overscroll-behavior:none;background:#1c3a3c;color:var(--tinta);font:600 17px/1.35 Jost,"Century Gothic",Futura,sans-serif;touch-action:none;user-select:none;-webkit-user-select:none}
+#mesa{position:fixed;inset:0;perspective:1500px}
+#postal{position:absolute;inset:0;transform-style:flat;backface-visibility:hidden}
+#postal.sale{transition:transform .215s cubic-bezier(.5,0,.9,.6);transform:rotateY(90deg) scale(.94)}
+#postal.entra{animation:entra .23s cubic-bezier(.1,.5,.4,1)}
+@keyframes entra{from{transform:rotateY(-90deg) scale(.94)}}
+#postal.funde{opacity:0;transition:opacity .15s}
+#cv{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
+button,input,select{font:inherit;color:inherit}
+button{border:0;background:none;cursor:pointer;touch-action:manipulation}
+[hidden]{display:none!important}
+/* sello dentado */
+.sello{--r:4px;--f:var(--carta);position:relative;isolation:isolate;padding:14px 18px;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;filter:drop-shadow(0 2px 2px rgba(30,15,5,.38));transition:transform .12s;color:var(--tinta)}
+.sello::before{content:"";position:absolute;inset:0;z-index:-2;background:var(--f);-webkit-mask:radial-gradient(var(--r),#0000 97%,#000) round calc(-1.5*var(--r)) calc(-1.5*var(--r))/calc(3*var(--r)) calc(3*var(--r)),linear-gradient(#000 0 0) no-repeat 50%/calc(100% - 3*var(--r)) calc(100% - 3*var(--r));mask:radial-gradient(var(--r),#0000 97%,#000) round calc(-1.5*var(--r)) calc(-1.5*var(--r))/calc(3*var(--r)) calc(3*var(--r)),linear-gradient(#000 0 0) no-repeat 50%/calc(100% - 3*var(--r)) calc(100% - 3*var(--r))}
+.sello::after{content:"";position:absolute;inset:9px;z-index:-1;border:1.500px solid currentColor;opacity:.22;pointer-events:none}
+.sello:hover{transform:translateY(-2px)}.sello:active,.sello.on{transform:translateY(2px) scale(.97)}
+.sello:focus-visible{outline:0}.sello:focus-visible::after{opacity:1;border:3px solid var(--car);inset:7px}
+.sello.p{--f:var(--car);color:#fff6e4}.sello.p:focus-visible::after{border-color:#ffe2a0}
+/* juego */
+#tools{position:absolute;top:calc(8px + var(--arriba));right:calc(10px + var(--der));display:flex;gap:8px;opacity:0;pointer-events:none}
+.juega #tools{opacity:1;pointer-events:auto}
+#tools button{width:46px;height:46px;border-radius:50%;background:var(--carta);box-shadow:0 2px 3px rgba(30,15,5,.4);display:grid;place-items:center}
+#tools svg{width:24px;height:24px;fill:var(--tinta)}#tools .l{fill:none;stroke:var(--tinta);stroke-width:2.6;stroke-linecap:round}
+#tools button:focus-visible{outline:3px solid var(--car);outline-offset:2px}
+#pista{position:absolute;left:50%;top:calc(17% + var(--arriba));transform:translate(-50%,-14px);width:max-content;max-width:min(560px,86vw);padding:9px 18px;background:var(--carta);font-size:19px;text-align:center;opacity:0;transition:.25s;pointer-events:none;box-shadow:0 2px 4px rgba(30,15,5,.35);border-left:5px solid var(--car);border-right:5px solid var(--car)}
+#pista.on{opacity:1;transform:translate(-50%,0)}
+.menu #pista,body:not(.juega) #pista{opacity:0}.alto #pista{top:calc(21% + var(--arriba))}
+#deck{position:absolute;left:calc(12px + var(--izq));right:calc(12px + var(--der));bottom:calc(8px + var(--abajo));display:none;justify-content:space-between;align-items:end;gap:10px;pointer-events:none}
+.dedo.juega #deck{display:flex}
+#deck button{pointer-events:auto;touch-action:none;flex-direction:column;gap:0;width:88px;height:84px;padding:6px;font-size:16px;line-height:1.1}
+#deck canvas{width:46px;height:46px}#deck div{display:flex;gap:10px}
+.alto #deck{bottom:calc(26px + var(--abajo));left:16px;right:16px;gap:12px;justify-content:center}.alto #deck div{gap:12px}
+.alto #deck button{width:calc((100vw - 58px)/3);max-width:190px;height:min(21vh,170px)}.alto #deck canvas{width:min(20vw,84px);height:min(20vw,84px)}
+/* pantallas */
+.scr{position:absolute;inset:0;display:none;pointer-events:none}.scr.on{display:flex}.scr>*{pointer-events:auto}
+#home{flex-direction:column;align-items:center;justify-content:flex-end;gap:10px;padding:0 16px calc(14px + var(--abajo))}
+#lema{position:absolute;top:calc(5.500% + var(--arriba));left:0;right:0;text-align:center;font-size:clamp(20px,3.4vh,30px);color:#fff8e6;letter-spacing:.02em;text-shadow:0 1px 0 rgba(20,60,66,.55),0 0 14px rgba(20,60,66,.35)}
+#niv{display:flex;gap:16px;flex-wrap:wrap;justify-content:center}
+.niv{flex-direction:row;text-align:left;padding:12px 22px 12px 14px;min-width:286px;justify-content:flex-start}
+.niv canvas{width:66px;height:66px;flex:none}.niv b{display:block;font-size:20px;line-height:1.2}.niv>span{display:grid;grid-template-columns:auto auto;gap:3px 12px;align-items:center;justify-content:start}.niv b{grid-column:1/-1}.niv small{font-size:16px;opacity:.8}
+.est{display:flex;gap:2px}.est svg{width:22px;height:22px}
+svg.si path{fill:var(--est,#d08a1c);stroke:#7a4408;stroke-width:1.800;stroke-dasharray:3 1.500}svg.no path{fill:none;stroke:currentColor;stroke-width:1.800;stroke-dasharray:.1 4;stroke-linecap:round;opacity:.65}
+.fila{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;align-items:center}
+#hTxt{font-size:16px;color:var(--pie,#6a5643);text-align:center}
+.alto #home{justify-content:flex-start;padding-top:var(--casa,66vh)}.alto #niv{flex-direction:column;gap:12px}.alto .niv{min-width:min(340px,86vw)}.alto{--pie:#2a1b14}.alto.noche{--pie:#c4d0d0}.sinteclas #tecs{display:none}
+kbd{font:inherit;padding:0 6px;border:1.500px solid currentColor;border-radius:4px}
+.hoja{margin:auto;background:var(--carta);max-width:min(620px,94vw);max-height:94vh;overflow:auto;padding:24px 28px;box-shadow:0 6px 22px rgba(20,10,0,.45);display:flex;flex-direction:column;gap:14px;touch-action:pan-y}
+#pause,#aj{background:rgba(20,30,34,.45)}
+h2{font:italic 400 38px/1.05 Molle,"Brush Script MT",cursive;color:var(--car);text-wrap:balance}
+/* reverso de la postal */
+#end{background:#e9dcc0;padding:calc(14px + var(--arriba)) calc(16px + var(--der)) calc(14px + var(--abajo)) calc(16px + var(--izq))}
+#rev{flex:1;margin:auto;max-width:1080px;min-height:min(560px,80%);max-height:100%;overflow:auto;background:var(--carta);box-shadow:0 5px 20px rgba(60,35,10,.35);display:grid;grid-template-columns:1.12fr 1fr;grid-template-rows:1fr auto;gap:14px 30px;padding:26px 30px;position:relative;touch-action:pan-y}
+#rev::before{content:"";position:absolute;left:52.500%;top:26px;bottom:104px;border-left:2px solid var(--carta2)}
+#carta{display:flex;flex-direction:column;gap:12px}#carta h2{font-size:clamp(34px,min(8.4vh,12.5vw),72px)}
+#eC{font:italic 400 clamp(20px,min(4.4vh,6vw),32px)/1.32 Molle,cursive;color:#20417a}
+#eP{font-size:17px}#eS{list-style:none;padding:0;display:flex;gap:18px;flex-wrap:wrap}#eS li{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:16px;text-align:center}#eS svg{width:58px;height:58px}
+#eS .si{animation:cose .34s calc(.45s + var(--i)*.26s) backwards cubic-bezier(.2,1.600,.5,1)}@keyframes cose{from{transform:scale(0) rotate(-50deg);opacity:0}}
+#senas{display:flex;flex-direction:column;justify-content:space-between;gap:12px}
+#sel{align-self:flex-end;position:relative;display:flex;justify-content:flex-end}#sel .sello{width:112px;height:132px;padding:10px;flex-direction:column;gap:2px;font-size:16px;--f:#fffaf0;pointer-events:none}#sel canvas{width:76px;height:76px}#mata{position:absolute;right:62px;top:26px;width:210px;color:#3a4a6a;transform:rotate(-9deg);mix-blend-mode:multiply;animation:mata .22s .2s backwards}@keyframes mata{from{transform:rotate(-9deg) scale(1.5);opacity:0}}.mal #mata{color:#9a2a2a}
+#mata text{font:700 17px Jost,sans-serif;fill:currentColor;text-anchor:middle}#mata circle,#mata path{fill:none;stroke:currentColor;stroke-width:2.500}#mata .g{font-size:27px}
+#dir{font:italic 400 clamp(18px,3vh,23px)/1.5 Molle,cursive;color:#20417a;padding-left:6px}.alto #dir{display:none}#eD{list-style:none;padding:0}#eD li{border-bottom:2px solid var(--carta2);padding:7px 2px;font-size:18px}#eD b{font-size:24px;color:var(--car);font-variant-numeric:tabular-nums}
+#eB{grid-column:1/-1;display:flex;gap:12px;flex-wrap:wrap}
+.alto #rev{min-height:0;grid-template-columns:1fr;grid-template-rows:auto auto auto;align-content:center;padding:22px;margin:auto}.alto #rev::before{display:none}.alto #senas{flex-direction:row;align-items:center}.alto #eD{flex:1}.alto #sel{order:2}.alto #sel .sello{width:88px;height:106px}.alto #sel canvas{width:56px;height:56px}.alto #mata{width:158px;right:34px;top:22px}.alto #senas{align-items:flex-end}.alto #eB .sello{flex:1 1 40%}
+@media (max-height:430px){#dir{display:none}#rev{padding:14px 22px;gap:8px 24px}#carta{gap:6px}#carta h2{font-size:34px}#eC{font-size:18px}#eS svg{width:40px;height:40px}#sel .sello{width:80px;height:92px;font-size:14px}#sel canvas{width:48px;height:48px}#mata{width:150px;right:40px;top:10px}#eD li{padding:3px 2px;font-size:16px}#eD b{font-size:20px}.sello{min-height:46px;padding:10px 16px}.niv{min-width:250px;padding:13px 18px 13px 14px}.niv canvas{width:44px;height:44px}.niv b{font-size:18px;line-height:1.1}.niv>span{gap:1px 10px}.est svg{width:19px;height:19px}#home{gap:4px;padding-bottom:calc(6px + var(--abajo))}#hTxt{display:none}.hoja{padding:14px 20px;gap:8px}h2{font-size:30px}}
+/* ajustes */
+.op{display:flex;align-items:center;gap:12px;min-height:44px;font-size:18px}.op input{appearance:none;-webkit-appearance:none;width:54px;height:30px;border-radius:15px;background:#c9b996;position:relative;transition:.15s;flex:none;margin:0}.op input::after{content:"";position:absolute;width:24px;height:24px;left:3px;top:3px;border-radius:50%;background:#fff9ea;transition:.15s}.op input:checked{background:var(--teal)}.op input:checked::after{left:27px}.op input:focus-visible,select:focus-visible,.tec:focus-visible{outline:3px solid var(--car);outline-offset:2px}
+.op small{font-size:16px;opacity:.75;display:block;line-height:1.2}.gr{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:4px 22px}
+select,.tec{min-height:44px;padding:6px 12px;background:#fffaf0;border:2px solid #cdbb95;border-radius:4px;font-weight:600}.tec{width:100%;display:flex;justify-content:space-between;gap:12px}
+/* espera */
+#carga{position:absolute;inset:0;display:none;place-items:center;align-content:center;gap:16px;background:#f3e7cd;z-index:5}#carga.on{display:grid}
+#carga b{font:italic 400 clamp(52px,12vw,104px)/1 Molle,cursive;color:var(--car)}#va{width:min(320px,70vw);height:6px;background:repeating-linear-gradient(90deg,#7a5a3a66 0 4px,#0000 4px 16px);position:relative;--va:0}#va::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,var(--car) 0 11px,#0000 11px 16px);clip-path:inset(0 calc(100% - 100%*var(--va)) 0 0)}
+.noche{--pie:#c4d0d0}.sinteclas #tecs{display:none}.noche #lema{color:#fbefd6;text-shadow:none}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="mesa"><div id="postal">
+<canvas id="cv" role="img" aria-label="Chispa corre con una bandeja de churros y Bombón la persigue"></canvas>
+<div id="pista" role="status" aria-live="polite"></div>
+<div id="tools"><button id="bMute" aria-label="Sonido"></button><button id="bPause" aria-label="Pausa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg></button></div>
+<div id="deck"><div><button id="bSlide" class="sello"><canvas id="iSlide"></canvas>Agachar</button><button id="bThrow" class="sello"><canvas id="iThrow"></canvas>Lanzar</button></div><button id="bJump" class="sello"><canvas id="iJump"></canvas>Saltar</button></div>
+<main id="home" class="scr"><h1 id="lema">Corre, que se enfrían</h1>
+ <div id="niv"><button id="n0" class="sello niv"><canvas id="i0"></canvas><span><b>Churros para llevar</b><small>Madrid, de día</small><span id="s0" class="est"></span></span></button><button id="n2" class="sello niv"><canvas id="i2"></canvas><span><b>Verbena a medianoche</b><small>Madrid, de noche</small><span id="s2" class="est"></span></span></button><button id="hAj" class="sello">Ajustes</button></div>
+ <p id="hTxt"></p></main>
+<section id="pause" class="scr" aria-label="Pausa"><div class="hoja"><h2>Un respiro</h2><p>Bombón también está recuperando el aliento.</p><div class="fila"><button id="pGo" class="sello p">Seguir</button><button id="pRe" class="sello">Repetir</button><button id="pAj" class="sello">Ajustes</button><button id="pMap" class="sello">Portada</button></div></div></section>
+<section id="aj" class="scr" aria-label="Ajustes"><div class="hoja"><h2>Ajustes</h2>
+ <div class="gr"><label class="op"><input type="checkbox" id="oMus">Música</label><label class="op"><input type="checkbox" id="oSfx">Efectos</label><label class="op"><input type="checkbox" id="oVib">Vibración</label><label class="op"><input type="checkbox" id="oCalm"><span>Modo tranquilo<small>Más lento y con más margen. Vale para la próxima carrera.</small></span></label></div>
+ <label class="op">Imagen <select id="oCal"><option value="auto">Automática</option><option value="baja">Ligera</option><option value="media">Media</option><option value="alta">Máxima</option></select></label>
+ <div class="gr" id="tecs"><button class="tec" id="t_j">Saltar <span id="k_j"></span></button><button class="tec" id="t_s">Agacharse <span id="k_s"></span></button><button class="tec" id="t_t">Lanzar <span id="k_t"></span></button><button class="tec" id="tRe">Teclas de siempre</button></div>
+ <div class="fila"><button id="aBack" class="sello p">Listo</button></div></div></section>
+<section id="end" class="scr" aria-label="Resultado"><div id="rev"><div id="carta"><h2 id="eT"></h2><p id="eC"></p><ul id="eS"></ul><p id="eP"></p></div>
+ <div id="senas"><div id="sel"><span class="sello" aria-hidden="true"><canvas id="iSel"></canvas>1 churro</span><svg id="mata" viewBox="0 0 220 150" aria-hidden="true"><circle cx="75" cy="75" r="68"/><circle cx="75" cy="75" r="47"/><path d="M146 48q14-9 28 0t28 0M148 66q14-9 28 0t28 0M148 84q14-9 28 0t28 0M146 102q14-9 28 0t28 0"/><path id="ar" d="M19 75a56 56 0 0 1 112 0" stroke="none" style="stroke:none"/><text dy="5"><textPath href="#ar" startOffset="50%" id="mt"></textPath></text><text x="75" y="73" id="mr" style="font-size:14px"></text><text x="75" y="99" class="g" id="mp"></text></svg></div><p id="dir">Sra. madre de Chispa<br>Puesto 7, junto a la fuente<br>Madrid</p><ul id="eD"></ul></div>
+ <div id="eB"><button id="eGo" class="sello p"><span></span></button><button id="eRe" class="sello">Repetir</button><button id="eMap" class="sello">Portada</button></div></div></section>
+<div id="carga" class="on" role="status"><b>Carrerilla</b><div id="va"></div><span>Enhebrando la aguja…</span></div>
+</div></div>
+<script>
+{
+'use strict';
+/*CODIGO*/
+}
+</script>
+</body>
+</html>

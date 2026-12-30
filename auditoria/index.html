@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<title>Auditoría de Pies</title>
+<meta name="claude:search" content="Auditoría y biblia de arte del videojuego Pies, ¿para qué os quiero?. Compara con un deslizador la imagen actual y un boceto del acabado final, de día y de noche, y reúne las mediciones de partida, los defectos vistos, las reglas de arte, animación y música, y ocho propuestas de momento único para aprobar. Página ilustrada en morado, rosa y amarillo. También: informe de fase 1, guía de estilo del juego.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chango&family=Figtree:wght@500;700;800&display=swap">
+<style>
+:root{--ink:#241037;--pink:#f0386b;--sun:#ffd23f;--teal:#12b3a6;--lila:#efe8fb}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;background:#fff;color:var(--ink);color-scheme:light;font:500 17px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:Chango,"Arial Black",sans-serif;font-weight:400;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,5vw,50px)}h2{font-size:clamp(26px,3.6vw,38px);margin-bottom:18px}h3{font-size:19px;font-weight:800;line-height:1.25;margin:0 0 6px}
+p{margin:0 0 12px;max-width:66ch}a{color:inherit}
+.band{padding:clamp(34px,5vw,68px) max(5vw,18px)}.in{max-width:1180px;margin:auto}
+.top{background:var(--ink);color:#fff}.top p{font-size:19px;max-width:60ch;margin:14px 0 24px}
+nav{display:flex;gap:4px;overflow-x:auto;background:var(--sun);padding:0 max(5vw,14px);position:sticky;top:0;z-index:5}
+nav a{flex:none;padding:14px 12px;font-weight:800;text-decoration:none;font-size:16px}
+nav a:hover{text-decoration:underline}a:focus-visible,button:focus-visible,input:focus-visible{outline:4px solid var(--teal);outline-offset:2px}
+.cmp{position:relative;border:5px solid #fff;border-radius:18px;overflow:hidden;aspect-ratio:16/9;background:#1b1450;touch-action:pan-y}
+.cmp img{position:absolute;inset:0;width:100%;height:100%;display:block}.cmp .b{clip-path:inset(0 0 0 var(--x,50%))}
+.cmp i{position:absolute;top:0;bottom:0;left:var(--x,50%);width:5px;margin-left:-2.5px;background:#fff;pointer-events:none}
+.cmp i::after{content:"";position:absolute;top:50%;left:50%;width:44px;height:44px;margin:-22px;border-radius:50%;background:var(--sun);border:5px solid var(--ink)}
+.cmp input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize}
+.cmp:focus-within{outline:4px solid var(--sun);outline-offset:3px}
+.cmp span{position:absolute;top:12px;padding:4px 12px;border-radius:99px;background:var(--ink);color:#fff;font-weight:800;font-size:15px;pointer-events:none}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px}.row p{margin:0;font-size:15px;opacity:.9}
+button{font:800 16px Figtree,sans-serif;min-height:46px;padding:0 20px;border-radius:14px;border:4px solid #fff;background:transparent;color:#fff;cursor:pointer}button[aria-pressed=true]{background:var(--sun);color:var(--ink);border-color:var(--sun)}
+.ask{background:var(--pink);color:#fff}.ask p,.ask li{font-size:18px;font-weight:700}.ask ol{margin:0;padding-left:1.3em;max-width:66ch}.ask li{margin-bottom:8px}
+.nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:26px 34px;margin:26px 0 8px}
+.nums b{display:block;font:400 30px/1.1 Chango,sans-serif;margin-bottom:6px}.nums p{font-size:16px;margin:0}
+.bad{background:var(--lila)}.shots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 28px}
+figure{margin:0}figure img{display:block;width:100%;border-radius:14px;border:4px solid var(--ink);margin-bottom:12px;object-fit:cover}
+figcaption p{font-size:16px;margin:0}
+.wide{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr);gap:26px;align-items:start;grid-column:1/-1}.wide ul{margin:0}
+ul{padding-left:1.15em;margin:0 0 12px;max-width:66ch}li{margin-bottom:7px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 44px}
+.pl{display:grid;gap:0}.pl>div{display:grid;grid-template-columns:minmax(0,170px) 112px minmax(0,1.25fr) minmax(0,1fr);gap:18px;padding:16px 0;border-top:3px solid var(--ink);align-items:start}
+.pl h3{margin:0}.pl p{margin:0;font-size:16px}.pl small{font-size:14px;display:block}
+.sw{display:flex;border:3px solid var(--ink);border-radius:9px;overflow:hidden;height:36px}.sw i{flex:1}
+.mo{background:var(--ink);color:#fff}.mo .g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:34px 44px}
+.mo article{display:grid;grid-template-columns:52px minmax(0,1fr);gap:14px}.mo article>b{font:400 34px/1 Chango,sans-serif;color:var(--sun)}.mo p{font-size:16px;margin:0 0 6px}.mo small{font-size:15px;font-weight:700;color:var(--sun)}
+.no{background:var(--sun)}
+.day{background:var(--teal);color:var(--ink)}
+@media(max-width:760px){.shots,.two,.mo .g{grid-template-columns:minmax(0,1fr)}.pl>div{grid-template-columns:minmax(0,1fr) 112px}.pl p{grid-column:1/-1}.wide{grid-template-columns:minmax(0,110px) minmax(0,1fr);gap:16px}}
+</style></head><body>
+<header class="band top"><div class="in">
+<h1>El juego funciona. Le faltan luz, peso y música propia</h1>
+<p>Fase 1 de «Pies, ¿para qué os quiero?». Arrastra el tirador: a la izquierda, el juego de hoy; a la derecha, un boceto del acabado que propongo.</p>
+<div class="cmp" id="cmp"><img class="a" src="img/noche_antes.webp" alt="Imagen actual: Bombón persigue a Chispa por Madrid"><img class="b" src="img/noche_despues.webp" alt="Boceto: la misma escena con luz de farolas, volumen y profundidad"><i></i><span style="left:12px">Hoy</span><span style="right:12px">Boceto</span><input id="sl" type="range" min="0" max="100" value="50" aria-label="Comparar la imagen de hoy con el boceto"></div>
+<div class="row"><button id="bn" aria-pressed="true">Noche</button><button id="bd" aria-pressed="false">Día</button><p>El boceto es una imagen fija hecha con los dibujos reales del juego. Todavía no se juega.</p></div>
+</div></header>
+<nav aria-label="Secciones"><a href="#decidir">Qué decides</a><a href="#hoy">Cómo está</a><a href="#fallos">Qué falla</a><a href="#biblia">Biblia de arte</a><a href="#lugares">Los 8 lugares</a><a href="#momentos">Momentos únicos</a><a href="#pendiente">Sin comprobar</a></nav>
+
+<section class="band ask" id="decidir"><div class="in"><h2>Necesito tres respuestas</h2>
+<ol><li>¿Te gusta el rumbo del boceto, de día y de noche?</li><li>¿Qué momentos únicos apruebas? Basta con los números. Ojo al 8: cambia una regla del juego. Ninguno se construye sin tu sí.</li><li>¿Empiezo la fase 2? Serían «Churros para llevar» y «Verbena a medianoche» con acabado final, en un enlace aparte.</li></ol></div></section>
+
+<section class="band" id="hoy"><div class="in"><h2>La base es sólida</h2>
+<p>He guardado el resultado y una huella exacta de cada nivel. Tras cada fase los comparo y, si uno empeora, no se entrega. Los datos de partida quedan guardados con esta página.</p>
+<div class="nums" id="nums"></div>
+<p style="margin-top:22px">Dos puntos del encargo ya estaban a medias. La carrera normal no va a saltos, porque la última versión ya suaviza el avance. Los tirones siguen en la cámara lenta de los golpes y, en pantallas de 90 Hz o más, en la embestida. El volumen también está cerca de tu objetivo de -16 LUFS: el problema del sonido es la composición, no el nivel.</p>
+</div></section>
+
+<section class="band bad" id="fallos"><div class="in"><h2>Lo que hoy delata que no es comercial</h2>
+<div class="shots">
+<figure><img src="img/suelo.webp" alt="Cádiz de noche con la arena iluminada como a mediodía" style="aspect-ratio:2.2"><figcaption><h3>Cae la noche, pero no en el suelo</h3><p>La arena sigue a pleno sol. Chispa, Bombón y los obstáculos tampoco reciben la luz de la escena y parecen pegatinas.</p></figcaption></figure>
+<figure><img src="img/gris.webp" alt="La Mancha en escala de grises: el queso rodante tiene casi el mismo gris que el campo" style="aspect-ratio:2.2"><figcaption><h3>Sin color, los obstáculos se confunden</h3><p>El queso rodante y el campo son casi el mismo gris: solo los separa el contorno. En 92 de las 176 combinaciones de obstáculo y nivel, la diferencia no llega a la que me he fijado como mínimo.</p></figcaption></figure>
+<figure><img src="img/niebla.webp" alt="Asturias de noche con la niebla tapando a Chispa" style="aspect-ratio:2.2"><figcaption><h3>La niebla tapa a quien juega</h3><p>En Asturias pasa por delante de Chispa y de los obstáculos. Debe ir por capas, detrás de la acción.</p></figcaption></figure>
+<div><h3>Además</h3><ul><li>Bombón sale con el cuerpo cortado por el borde casi siempre, también en PC.</li><li>El decorado cercano se repite cada 5 a 8 segundos.</li><li>Bombón no transmite peso: no derrapa ni se frustra al fallar, y sus patas dan un salto al cambiar de velocidad. El aviso de la embestida es pequeño: un temblor, la cabeza algo más baja y los ojos amarillos.</li><li>Al chocar, la pantalla tiembla de forma brusca, distinta en cada fotograma.</li><li>Los 32 temas musicales salen de un generador: suenan correctos, pero ninguno se tararea.</li><li>Las letras se descargan de internet. Irán dentro del juego.</li></ul></div>
+<div class="wide"><img src="img/vertical.webp" alt="Partida en móvil vertical" style="width:100%;border:4px solid var(--ink);border-radius:14px"><div><h3>En vertical se desaprovecha media pantalla</h3><p>La acción ocupa el 40 % de arriba y los botones flotan en una franja rosa casi vacía. Daré más alto a la escena y más sitio al toro, sin enseñar menos camino por delante que ahora.</p></div></div>
+</div></div></section>
+
+<section class="band" id="biblia"><div class="in"><h2>Biblia de arte</h2>
+<div class="two">
+<div><h3>Una sola luz por escena</h3><p>Sale del sol o de la luna que se ve en el cielo. Todo tiene tres tonos: luz cálida, color propio y sombra violeta. Por el lado del astro corre un borde claro fino.</p></div>
+<div><h3>De noche mandan las lámparas</h3><p>Farolas, ventanas, farolillos y lava tiñen a los personajes y dejan charcos de luz en el suelo. Los churros nunca se apagan: siempre dorados.</p></div>
+<div><h3>Contorno con jerarquía</h3><p>Tinta morada #241037 solo en lo que importa para jugar. Grueso por fuera, medio en las formas interiores y fino en los detalles. El decorado no lleva tinta.</p></div>
+<div><h3>Se entiende en gris</h3><p>De día, fondo claro y acción oscura; de noche, al revés. La diferencia mínima será de 20 puntos sobre 100. Hoy el peor caso, los restos de carámbano en el suelo de «Avalancha», está en 8.</p></div>
+<div><h3>Seis planos de profundidad</h3><p>Cielo, horizonte, lejos, medio, cerca y primer plano desenfocado. Este último solo asoma por los bordes de arriba y de abajo, nunca sobre un obstáculo.</p></div>
+<div><h3>Color por hora</h3><p>Mañana limpia y dorada, tarde naranja, noche añil con focos cálidos y un cuarto nivel con clima propio. Brillan solo las luces, los churros y la lava.</p></div>
+<div><h3>Chispa: ligera y nerviosa</h3><p>Pelo, delantal, bandeja y churros llegan un instante tarde a cada movimiento. Poses propias para despegar, flotar, caer, aterrizar, tropezar, torear y celebrar.</p></div>
+<div><h3>Bombón: pesado y goloso</h3><p>Antes de embestir baja la cabeza, escarba y se le van los ojos a los churros. Si falla, derrapa y resopla. Cencerro y rabo tienen su propio balanceo. Da risa, nunca miedo.</p></div>
+<div><h3>Música que persigue</h3><p>Un tema original por lugar, con estribillo. Al acercarse Bombón entra la percusión, siempre a compás, y culmina en la embestida. Al alejarse, vuelve la calma.</p></div>
+<div><h3>Cuidado con quien juega</h3><p>Máximo tres destellos por segundo, vibración opcional y todo el movimiento extra apagado si el móvil pide menos animación. El modo tranquilo se mantiene.</p></div>
+</div></div></section>
+
+<section class="band day" id="lugares"><div class="in"><h2>Qué da vida a cada lugar</h2><div class="pl" id="pl"></div></div></section>
+
+<section class="band mo" id="momentos"><div class="in"><h2>Ocho momentos únicos, para el cuarto nivel de cada lugar</h2>
+<p>Cada uno dura unos 12 a 15 segundos y se añade justo antes de la meta, así que el resto del nivel queda idéntico. Usan los mismos tres botones y tendrán versión suave en el modo tranquilo. Todo avanza contigo, no con un reloj: siempre hay hueco para pasar. Yo empezaría por el 2, el 4 y el 5. El 8 es el mejor final, pero el único que necesita una regla nueva.</p>
+<div class="g" id="mo" style="margin-top:30px"></div></div></section>
+
+<section class="band no" id="pendiente"><div class="in"><h2>Lo que no he podido comprobar</h2>
+<ul><li><b>Un móvil de verdad.</b> He simulado uno con el procesador cuatro veces más lento. No mide la tarjeta gráfica, el calor ni la batería.</li><li><b>Los fotogramas por segundo reales.</b> Aquí no hay tarjeta gráfica: solo he medido el trabajo del procesador.</li><li><b>Cómo suena al oído.</b> Mido volumen y picos, pero no puedo escuchar si una melodía emociona.</li><li><b>Personas jugando.</b> La dificultad sale de jugadores simulados que fallan a propósito, con 40 partidas por nivel.</li></ul>
+<p>En la fase 2, lo primero será ordenar por dentro: separar el dibujo de las reglas, dar versión a las partidas guardadas y usar una partida aparte para la prueba, sin tocar tus estrellas.</p>
+<p>También te pediré dos minutos con tu móvil: el juego mostrará en pantalla lo que le cuesta cada fotograma.</p></div></section>
+<script>{
+const $=i=>document.getElementById(i),C=$('cmp'),S=$('sl');
+S.oninput=()=>C.style.setProperty('--x',S.value+'%');
+const pick=d=>{const n=d?'dia':'noche',[a,b]=C.querySelectorAll('img');a.src=`img/${n}_antes.webp`;b.src=`img/${n}_despues.webp`;$('bd').setAttribute('aria-pressed',d);$('bn').setAttribute('aria-pressed',!d)};
+$('bd').onclick=()=>pick(true);$('bn').onclick=()=>pick(false);
+$('nums').innerHTML=[
+['32 de 32','niveles superados por el piloto automático, en normal y en tranquilo, con las tres tazas y sin tropezar.'],
+['75 a 100 %','de victorias de un jugador medio simulado. Un novato baja al 57 % en «Río de lava» y sube al 100 % en modo tranquilo.'],
+['460 trazos','para pintar cada imagen en el peor de los cuatro niveles medidos. El límite de tu encargo es 120; la comparación es orientativa, porque el dibujo cambiará de sistema.'],
+['5 a 9 ms','de los 16,6 disponibles es lo habitual en el móvil simulado, sin contar la gráfica. Una de cada veinte imágenes llega a 14 o 15, y los picos pasan de 20: ahí se nota el tirón.'],
+['15 a 47 ms','de parón al cambiar de lugar en el móvil simulado: de una a tres imágenes perdidas.'],
+['0,9 s','de carga en PC, abierto desde el disco. El límite es 3.'],
+['-16,1 a -17,3','LUFS de volumen en los seis niveles medidos, con picos de -4,3 dB o menos. Margen de sobra.'],
+['70 a 87 %','de las imágenes salen repetidas en la cámara lenta de los golpes. Dura solo una o dos décimas, pero es justo cuando más miras.']
+].map(([b,t])=>`<div><b>${b}</b><p>${t}</p></div>`).join('');
+$('pl').innerHTML=[
+['Madrid','La verbena',['#f7b267','#ef7674','#ffd27a','#2f7f76'],'Banderines y ropa que se mueven con el mismo viento. Vecinos que saludan al pasar.','Organillo, palmas y guitarra, a paso de chotis'],
+['Valencia','La huerta',['#6fbf6a','#ff9a2c','#9dc6e0','#1f7f96'],'La acequia refleja el cielo y salpica. Azahar que cae más cerca de los naranjos.','Dulzaina y tamboril'],
+['La Mancha','Los molinos',['#d9a93f','#a779c4','#fff6e4','#2f6fa8'],'La sombra de las aspas barre el camino. El trigo se tumba con cada ráfaga.','Guitarra y castañuelas, a paso de seguidilla'],
+['Sevilla','La feria',['#e8354a','#1f9e78','#ffd23f','#c9608a'],'Farolillos que se balancean y tiñen a quien pasa debajo. La noria gira encendida.','Guitarra, palmas y cajón'],
+['Cádiz','La costa',['#1f9fce','#f5d98f','#ffffff','#e8354a'],'Olas que rompen y mojan la orilla. Sombrillas que vuelcan con el levante.','Guitarra de carnaval, bombo y caja'],
+['Asturias','Los picos',['#5ca44c','#a9bccb','#d0623c','#3f8a4a'],'Niebla por capas detrás de la acción. Las vacas levantan la cabeza al oír el cencerro.','Gaita y pandereta'],
+['Sierra Nevada','La sierra',['#c3dcf0','#3f7f86','#f0386b','#7af0c8'],'La aurora se mueve y tiñe la nieve. Huellas y polvo blanco a cada zancada.','Guitarra y campanillas de hielo'],
+['Canarias','El volcán',['#6b4f70','#ff7a2c','#3fa36a','#5a2c48'],'Calima que ondula el horizonte. La lava ilumina desde abajo a los dos.','Timple y tambor']
+].map(([w,n,c,v,m])=>`<div><h3>${w}<small>${n}</small></h3><div class="sw" aria-hidden="true">${c.map(x=>`<i style="background:${x}"></i>`).join('')}</div><p>${v}</p><p><b>Suena a:</b> ${m}.</p></div>`).join('');
+$('mo').innerHTML=[
+['El puente de tambores','Madrid, «Zanjas y más zanjas»','La calle entera está en obras: una zanja detrás de otra, con un tambor en cada islote. Encadenas botes sin parar.','Los botes marcan el ritmo: tú solo corriges la caída'],
+['El remolque volcado','Valencia, «La gran cosecha»','Un remolque vuelca cuesta arriba y las naranjas bajan rodando en tres tandas. La música sigue tus saltos.','Saltos seguidos, con ritmo de canción'],
+['El molino gigante','La Mancha, «Viento en contra»','El camino pasa bajo un molino colosal. Sus aspas pasan a ras de suelo o a la altura de la cabeza, y la sombra te avisa de cuál viene.','Lees la sombra y decides: saltar o agacharte'],
+['Se apaga la feria','Sevilla, «La última sevillana»','Se va la luz. Cada salto bien dado enciende una fila de bombillas, hasta iluminar la portada entera.','Obstáculos espaciados con el ritmo de la canción'],
+['Sube la marea','Cádiz, «Operación salida»','El mar se retira, y esa es la señal. Tres olas barren el paseo. Bombón sale con un flotador puesto.','Hay que estar en el aire cuando rompe la ola'],
+['Solo relámpagos','Asturias, «Tormenta en el puerto»','Oscurece y solo quedan los bordes de luz de obstáculos y zanjas, siempre visibles. Cada relámpago enseña la escena entera.','Reaccionas a siluetas; con menos animación, la escena se aclara sin destellos'],
+['La bola de nieve','Sierra Nevada, «Avalancha»','Bombón tropieza, rueda cuesta abajo y se convierte en una bola gigante que crece detrás de ti.','Cada lanzamiento de churros le arranca una capa de nieve'],
+['Bombón echa una mano','Canarias, «El último churro»','Queda un solo churro y el volcán cierra el paso. Bombón deja de perseguirte y embiste las rocas para abrirte camino.','Regla nueva: en ese tramo no puede atraparte. Necesito tu permiso expreso']
+].map(([t,l,d,j],i)=>`<article><b>${i+1}</b><div><h3>${t}</h3><p style="opacity:.85">${l}</p><p>${d}</p><small>${j}.</small></div></article>`).join('');
+}</script>
+</body></html>

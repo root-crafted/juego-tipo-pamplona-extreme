@@ -1,0 +1,10 @@
+# se genera con fase2/arma.py
+fase2/carrerilla.html
+# capturas y audio de las pruebas
+pruebas/salida/
+
+node_modules/
+__pycache__/
+.env
+.env.*
+.DS_Store
