@@ -1,4 +1,4 @@
-# juego-tipo-pamplona-extreme
+# Carrerilla
 
 Juego de carreras para navegador (PC y móvil), en español. Chispa vende churros y Bombón, un toro goloso, la persigue de Madrid a Canarias. Personajes, dibujos y música son originales.
 
